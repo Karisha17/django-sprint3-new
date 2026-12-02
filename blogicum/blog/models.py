@@ -54,12 +54,13 @@ class Post(BaseModel):
                                     'будущем — можно делать отложенные '
                                     'публикации.')
     author = models.ForeignKey(User, on_delete=models.CASCADE,
+                               related_name='posts',
                                verbose_name='Автор публикации')
     location = models.ForeignKey(Location, on_delete=models.SET_NULL,
-                                 null=True,
+                                 null=True, related_name='posts',
                                  verbose_name='Местоположение')
     category = models.ForeignKey(Category, on_delete=models.SET_NULL,
-                                 null=True,
+                                 null=True, related_name='posts',
                                  verbose_name='Категория')
 
     class Meta:
